@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>💖 Presente para Ludmila</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= RESET ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ================= FUNDO ================= */
+body{
+    background:linear-gradient(135deg,#0f0f0f,#1c1c1c);
+    color:#fff;
+    text-align:center;
+    overflow-x:hidden;
+    padding:20px;
+}
+
+/* ================= TÍTULOS ================= */
+h1{
+    font-size:clamp(26px,5vw,40px);
+    margin:15px 0;
+}
+.nome{
+    font-size:clamp(32px,6vw,50px);
+    color:#ff4d6d;
+    text-shadow:0 0 15px rgba(255,77,109,.7);
+}
+
+/* ================= BOTÕES ================= */
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px;
+    box-shadow:0 0 12px rgba(255,77,109,.5);
+}
+button:hover{
+    transform:scale(1.05);
+}
+
+/* ================= PRESENTE ================= */
+.presente{
+    font-size:70px;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+/* ================= CARROSSEL ================= */
+.carrossel{
+    max-width:700px;
+    margin:25px auto;
+    position:relative;
+    overflow:hidden;
+    border-radius:16px;
+}
+.carrossel img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity .6s ease-in-out;
+}
+.carrossel img.ativo{
+    opacity:1;
+    position:relative;
+}
+.btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.6);
+    color:#fff;
+    border:none;
+    font-size:22px;
+    padding:10px 14px;
+    border-radius:50%;
+}
+.prev{left:10px;}
+.next{right:10px;}
+
+/* ================= CONTADOR ================= */
+.contador{
+    max-width:850px;
+    margin:25px auto;
+    padding:20px;
+    border-radius:18px;
+    background:#1e1e1e;
+}
+.tempo{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+    gap:15px;
+}
+.box{
+    background:#2f2f2f;
+    padding:15px;
+    border-radius:12px;
+}
+.box span{
+    display:block;
+    font-size:clamp(22px,5vw,32px);
+    font-weight:bold;
+}
+
+/* ================= EU TE AMO ================= */
+#amor100{
+    display:none;
+    max-width:700px;
+    margin:25px auto;
+    padding:20px;
+    background:#1e1e1e;
+    border-radius:16px;
+    max-height:300px;
+    overflow-y:auto;
+}
+#amor100 p{
+    margin:6px 0;
+}
+
+/* ================= CORAÇÕES ================= */
+.coracao{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:subir 6s linear infinite;
+    opacity:.8;
+}
+@keyframes subir{
+    from{transform:translateY(0);}
+    to{transform:translateY(-110vh);}
+}
+
+/* ================= FOGOS ================= */
+.fogo{
+    position:fixed;
+    width:8px;
+    height:8px;
+    background:red;
+    clip-path:polygon(
+        50% 15%, 61% 0%, 85% 0%, 100% 20%, 100% 45%,
+        50% 100%, 0% 45%, 0% 20%, 15% 0%, 39% 0%
+    );
+    animation:explodir 1.2s ease-out forwards;
+}
+@keyframes explodir{
+    from{transform:scale(0);opacity:1;}
+    to{transform:scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎁 Um Presente Para</h1>
+<div class="nome">Ludmila ❤️</div>
+
+<div class="presente" onclick="abrirPresente()">🎁</div>
+
+<div id="conteudo" style="display:none">
+
+<!-- CARROSSEL -->
+<div class="carrossel" id="carrossel">
+    <button class="btn prev" onclick="voltar()">❮</button>
+    <img src="WhatsApp Image 2026-02-06 at 13.04.48 (1).jpeg" class="ativo">
+    <img src="WhatsApp Image 2026-02-06 at 13.04.48 (2).jpeg">
+    <img src="WhatsApp Image 2026-02-06 at 13.04.48 (3).jpeg">
+    <img src="WhatsApp Image 2026-02-06 at 13.04.48.jpeg">
+    <button class="btn next" onclick="avancar()">❯</button>
+</div>
+
+<!-- CONTADOR -->
+<div class="contador">
+<p>Desde <strong>29/11/2025</strong></p>
+<div class="tempo">
+    <div class="box"><span id="anos">0</span>Anos</div>
+    <div class="box"><span id="meses">0</span>Meses</div>
+    <div class="box"><span id="dias">0</span>Dias</div>
+    <div class="box"><span id="horas">0</span>Horas</div>
+    <div class="box"><span id="minutos">0</span>Minutos</div>
+    <div class="box"><span id="segundos">0</span>Segundos</div>
+</div>
+</div>
+
+<button onclick="mostrarAmor()">💖 Eu te amo em 100 línguas</button>
+<button onclick="abrirMusica()">🎵 Nossa música</button>
+
+<div id="amor100"></div>
+</div>
+
+<script>
+/* ===== PRESENTE ===== */
+function abrirPresente(){
+    document.getElementById("conteudo").style.display="block";
+    fogos();
+    coracoes();
+}
+
+/* ===== FOGOS DE CORAÇÃO ===== */
+function fogos(){
+    for(let i=0;i<40;i++){
+        const f=document.createElement("div");
+        f.className="fogo";
+        f.style.left=Math.random()*innerWidth+"px";
+        f.style.top=Math.random()*innerHeight+"px";
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1200);
+    }
+}
+
+/* ===== CORAÇÕES ===== */
+function coracoes(){
+    setInterval(()=>{
+        const c=document.createElement("div");
+        c.className="coracao";
+        c.innerText="❤️";
+        c.style.left=Math.random()*100+"vw";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),6000);
+    },400);
+}
+
+/* ===== CONTADOR ===== */
+const inicio=new Date("2025-11-29T00:00:00");
+setInterval(()=>{
+    const diff=new Date()-inicio;
+    segundos.innerText=Math.floor(diff/1000)%60;
+    minutos.innerText=Math.floor(diff/60000)%60;
+    horas.innerText=Math.floor(diff/3600000)%24;
+    const diasTot=Math.floor(diff/86400000);
+    anos.innerText=Math.floor(diasTot/365);
+    meses.innerText=Math.floor((diasTot%365)/30);
+    dias.innerText=(diasTot%365)%30;
+},1000);
+
+/* ===== CARROSSEL ===== */
+const imgs=document.querySelectorAll(".carrossel img");
+let i=0, inter=setInterval(avancar,1500);
+function mostrar(n){
+    imgs.forEach(img=>img.classList.remove("ativo"));
+    imgs[n].classList.add("ativo");
+}
+function avancar(){i=(i+1)%imgs.length;mostrar(i);}
+function voltar(){i=(i-1+imgs.length)%imgs.length;mostrar(i);}
+
+/* ===== EU TE AMO 100 ===== */
+const lista=[
+"Eu te amo","I love you","Te amo","Je t’aime","Ti amo","Ich liebe dich",
+"Te quiero","Aishiteru","Saranghae","Я тебя люблю","أنا أحبك","Σ’αγαπώ",
+"אני אוהב אותך","Seni seviyorum","Mahal kita","Aku cinta kamu","Wo ai ni",
+"Kocham cię","Jag älskar dig","Rakastan sinua","Volim te","Ljubim te",
+"Te iubesc","Jeg elsker deg","Saya cinta padamu","Te dua","Anh yêu em",
+"Main tumse pyar karta hoon","Amo-te","Mi amas vin","Ngiyakuthanda",
+"Nakupenda","Te aduro","Aloha wau ia ʻoe","Te amo demais",
+"Eu te amo com minha alma ❤️"
+];
+function mostrarAmor(){
+    const d=document.getElementById("amor100");
+    d.style.display=d.style.display==="block"?"none":"block";
+    d.innerHTML="";
+    lista.forEach(t=>{
+        const p=document.createElement("p");
+        p.textContent=t;
+        d.appendChild(p);
+    });
+}
+
+/* ===== MÚSICA ===== */
+function abrirMusica(){
+    window.open("https://youtu.be/_v0-5QY6y-M?si=bCvksqQ8jam7yBWl","_blank");
+}
+</script>
+
+</body>
+</html>
